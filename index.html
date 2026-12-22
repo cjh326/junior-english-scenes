@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场景串词 · 初中英语（50 场景 500 句）</title>
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f0f2f8; --text:#1f2430; --muted:#687085;
+  --line:#e4e7f0; --brand:#3b5bdb; --brand-soft:#e8edff; --hl:#fff3bf; --hl-line:#f0c36d;
+  --green:#2b8a3e; --green-soft:#e6f4ea; --star:#e67700; --star-soft:#fff4e6;
+  --shadow:0 2px 12px rgba(30,40,70,.06); --radius:14px; --fs:18px;
+}
+html[data-theme="dark"]{
+  --bg:#141821; --panel:#1c2230; --panel-2:#252d3d; --text:#e6e9f2; --muted:#9aa4ba;
+  --line:#313a4d; --brand:#748ffc; --brand-soft:#273452; --hl:#4a3b18; --hl-line:#8a6d2f;
+  --green:#69db7c; --green-soft:#1d3a26; --star:#ffc078; --star-soft:#46331c;
+  --shadow:0 2px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+button,input{font-family:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;transition:.15s}
+button:hover{border-color:var(--brand);color:var(--brand)}
+button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{filter:brightness(1.08);color:#fff}
+input[type=search]{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:8px 12px;font-size:14px;outline:none;width:230px}
+input[type=search]:focus{border-color:var(--brand)}
+
+header{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.logo small{font-weight:500;color:var(--muted);font-size:12px;margin-left:2px}
+.spacer{flex:1}
+.search-wrap{position:relative}
+#searchResults{position:absolute;top:calc(100% + 6px);left:0;width:340px;max-height:380px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:none;z-index:50}
+.sr-item{padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.sr-item:last-child{border-bottom:0}
+.sr-item:hover{background:var(--panel-2)}
+.sr-item b{color:var(--brand);font-size:14px}
+.sr-item span{color:var(--muted);margin-left:6px}
+.sr-tag{float:right;font-size:11px;color:var(--green)}
+
+.layout{display:flex;max-width:1480px;margin:0 auto;gap:20px;padding:20px}
+aside{width:248px;flex:none}
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);position:sticky;top:72px}
+.side-title{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;margin:2px 0 10px}
+.stat-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.stat-row b{color:var(--text)}
+.bar{height:7px;border-radius:99px;background:var(--panel-2);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.nav-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid transparent;background:transparent;border-radius:9px;text-align:left;margin-bottom:3px;color:var(--text);font-size:14px}
+.nav-item:hover{background:var(--panel-2);border-color:transparent;color:var(--text)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.nav-item .ico{font-size:17px;width:22px;text-align:center}
+.nav-item .meta{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+.nav-item.active .meta{color:var(--brand)}
+.nav-sep{height:1px;background:var(--line);margin:10px 0}
+main{flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 28px;margin-bottom:18px}
+
+.scene-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+.scene-head .big{font-size:36px;line-height:1}
+.scene-head h1{margin:0;font-size:26px;letter-spacing:.01em}
+.scene-head .en{color:var(--muted);font-size:14px;margin-top:2px}
+.scene-head p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+.toolbar .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+
+.sent{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:0}
+.sent .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel-2);color:var(--muted);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:4px}
+.sent.speaking{background:var(--brand-soft);border-radius:10px;padding-left:8px;padding-right:8px}
+.sent.highlight{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{background:transparent}30%{background:var(--hl)}}
+.sent .en{font-size:var(--fs);line-height:2.05;letter-spacing:.005em}
+.tw{background:var(--hl);border-bottom:1.5px solid var(--hl-line);border-radius:4px;padding:0 2px;cursor:pointer;white-space:nowrap;transition:.12s}
+.tw:hover{filter:brightness(.96);border-bottom-color:var(--brand)}
+.tw.mastered{background:var(--green-soft);border-bottom-color:var(--green)}
+.tw.starred{box-shadow:inset 0 -2px 0 var(--star)}
+.tw .cn{color:var(--muted);font-size:.78em;margin-left:1px}
+.hide-cn .tw .cn{display:none}
+.hide-cn .tw{background:transparent;border-bottom:1.5px dashed var(--line)}
+
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px;margin-top:14px}
+.wchip{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;transition:.15s}
+.wchip:hover{border-color:var(--brand)}
+.wchip.mastered{background:var(--green-soft);border-color:var(--green)}
+.wchip.starred{border-color:var(--star)}
+.wchip .w{font-weight:600;font-size:14px}
+.wchip .m{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wchip .ph{font-size:11px;color:var(--muted);opacity:.85}
+h2.sec{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+h2.sec small{font-weight:400;color:var(--muted);font-size:12px}
+
+#modal{position:fixed;inset:0;background:rgba(12,16,28,.48);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+#modal.show{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:480px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative}
+.modal-close{position:absolute;top:12px;right:14px;border:0;background:transparent;font-size:22px;color:var(--muted);padding:2px 8px}
+.m-w{font-size:32px;font-weight:700;letter-spacing:-.01em}
+.m-ph{color:var(--muted);font-family:"Times New Roman",serif;font-size:16px;margin:2px 0 12px}
+.m-mean{font-size:17px;line-height:1.7;margin-bottom:12px}
+.m-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.m-meta span{font-size:11px;background:var(--panel-2);color:var(--muted);padding:3px 9px;border-radius:99px}
+.m-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+.cat-block{margin-bottom:20px}
+.cat-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cat-title::before{content:"";width:3px;height:14px;background:var(--brand);border-radius:3px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.vcell{background:var(--panel-2);border:1px solid transparent;border-radius:7px;padding:5px 9px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.vcell:hover{border-color:var(--brand)}
+.vcell b{font-weight:600}
+.vcell span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcell.mastered b{color:var(--green)}
+
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+.footer-note{font-size:12px;color:var(--muted);text-align:center;padding:6px 0 30px}
+@media(max-width:900px){
+  .layout{flex-direction:column;padding:12px}
+  aside{width:auto}
+  .side-card{position:static}
+  .nav-list{display:flex;gap:6px;overflow-x:auto}
+  .nav-item{white-space:nowrap;margin:0}
+  .card{padding:18px}
+  input[type=search]{width:170px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span>场景串词 <small>初中英语 · 50 场景 500 句</small></div>
+  <div class="search-wrap">
+    <input type="search" id="search" placeholder="查单词 / 中文释义…" autocomplete="off">
+    <div id="searchResults"></div>
+  </div>
+  <div class="spacer"></div>
+  <button id="btnTheme" title="切换深浅色">◐ 主题</button>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="side-card">
+      <div class="side-title">学习总览</div>
+      <div class="stat-row"><span>句中目标词</span><b id="statCovered">0 / 0</b></div>
+      <div class="bar"><i id="barCovered" style="width:0%"></i></div>
+      <div class="stat-row"><span>已标记掌握</span><b id="statMastered">0</b></div>
+      <div class="bar"><i id="barMastered" style="width:0%"></i></div>
+      <div class="side-title">场景目录（50 类）</div>
+      <div class="nav-list" id="navScenes"></div>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navVocab" style="border:0">📖 词表总览 <span class="meta" id="vocabMeta"></span></button>
+      <button class="nav-item" id="navStar" style="border:0">⭐ 生词本 <span class="meta" id="starMeta">0</span></button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+<div class="footer-note">语料来源：《背了就忘？500个句子串起初中英语2000词》50 类 × 10 句（已修复 PDF 排版丢空格与括注）· 学习进度保存在本机浏览器 · 与四级项目相互独立</div>
+
+<script src="data/words.js"></script>
+<script src="data/scenes.js"></script>
+<script>
+(function(){
+  const WORDS = window.JH_WORDS || [];
+  const SCENES = window.JH_SCENES || [];
+  const WM = Object.fromEntries(WORDS.map(w => [w.w.toLowerCase(), w]));
+  const STORE_KEY = "jh_scene_pdf_v1";
+  let state = Object.assign({mastered:[], starred:[], hideCn:false, fs:18, theme:"light"}, loadState());
+  let view = {type:"scene", id:SCENES[0] ? SCENES[0].id : ""};
+  let speaking = false, speakIdx = -1;
+
+  function loadState(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } }
+  function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+  function mastery(){ return new Set(state.mastered); }
+  function stars(){ return new Set(state.starred); }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  const TOKEN = /([A-Za-z][A-Za-z'\-]*)\(([^)]+)\)/g;
+  function parseTokens(text){
+    const res = []; let m; TOKEN.lastIndex = 0;
+    while((m = TOKEN.exec(text)) !== null){
+      res.push({index:m.index, raw:m[0], surface:m[1], base:m[1].toLowerCase(), cn:m[2]});
+    }
+    return res;
+  }
+  function plainText(text){
+    let out = "", last = 0;
+    for(const t of parseTokens(text)){
+      out += text.slice(last, t.index) + t.surface;
+      last = t.index + t.raw.length;
+    }
+    return out + text.slice(last);
+  }
+  function sceneWords(sc){
+    const set = new Set();
+    sc.sentences.forEach(s=>{ parseTokens(s.text).forEach(t=>set.add(t.base)); });
+    return [...set].filter(w => WM[w]);
+  }
+  const SCENE_WORDS = Object.fromEntries(SCENES.map(sc => [sc.id, sceneWords(sc)]));
+  const COVERED = new Set(SCENES.flatMap(sc => SCENE_WORDS[sc.id]));
+
+  function renderSentenceText(text){
+    let out = "", last = 0;
+    const m = mastery(), st = stars();
+    for(const t of parseTokens(text)){
+      out += esc(text.slice(last, t.index));
+      const cls = ["tw"];
+      if(m.has(t.base)) cls.push("mastered");
+      if(st.has(t.base)) cls.push("starred");
+      out += `<span class="${cls.join(" ")}" data-w="${esc(t.base)}" data-cn="${esc(t.cn)}" tabindex="0">${esc(t.surface)}<span class="cn">(${esc(t.cn)})</span></span>`;
+      last = t.index + t.raw.length;
+    }
+    out += esc(text.slice(last));
+    return out;
+  }
+
+  function applyPrefs(){
+    const m = document.getElementById("main");
+    m.classList.toggle("hide-cn", state.hideCn);
+    m.style.setProperty("--fs", state.fs + "px");
+    document.documentElement.setAttribute("data-theme", state.theme);
+  }
+
+  function updateStats(){
+    const mas = mastery(), st = stars();
+    document.getElementById("statCovered").textContent = COVERED.size + " / " + WORDS.length;
+    document.getElementById("barCovered").style.width = (WORDS.length ? COVERED.size / WORDS.length * 100 : 0).toFixed(1) + "%";
+    const masteredCovered = [...COVERED].filter(w => mas.has(w)).length;
+    document.getElementById("statMastered").textContent = masteredCovered + " / " + COVERED.size;
+    document.getElementById("barMastered").style.width = (COVERED.size ? masteredCovered / COVERED.size * 100 : 0).toFixed(1) + "%";
+    document.getElementById("starMeta").textContent = st.size;
+    document.getElementById("vocabMeta").textContent = WORDS.length + " 词";
+  }
+
+  function renderNav(){
+    const el = document.getElementById("navScenes"), m = mastery();
+    el.innerHTML = SCENES.map(sc=>{
+      const ws = SCENE_WORDS[sc.id];
+      const done = ws.filter(w=>m.has(w)).length;
+      const active = view.type === "scene" && view.id === sc.id ? " active" : "";
+      return `<button class="nav-item${active}" data-nav="${esc(sc.id)}"><span class="ico">${esc(sc.icon)}</span>${esc(sc.title)}<span class="meta">${done}/${ws.length}</span></button>`;
+    }).join("") || '<div class="empty">暂无场景</div>';
+    document.getElementById("navVocab").classList.toggle("active", view.type === "vocab");
+    document.getElementById("navStar").classList.toggle("active", view.type === "star");
+    updateStats();
+  }
+
+  function wordChips(list){
+    const m = mastery(), st = stars();
+    return `<div class="word-grid">` + list.map(w=>{
+      const o = WM[w]; if(!o) return "";
+      const cls = (m.has(w)?" mastered":"") + (st.has(w)?" starred":"");
+      return `<div class="wchip${cls}" data-w="${esc(w)}"><div class="w">${esc(o.w)}</div><div class="m">${esc(o.m)}</div>${o.ph?`<div class="ph">${esc(o.ph)}</div>`:""}</div>`;
+    }).join("") + `</div>`;
+  }
+
+  function renderScene(){
+    const sc = SCENES.find(s=>s.id===view.id) || SCENES[0];
+    if(!sc){ document.getElementById("main").innerHTML = '<div class="card empty">暂无场景数据</div>'; return; }
+    const ws = SCENE_WORDS[sc.id], m = mastery();
+    document.getElementById("main").innerHTML = `
+      <div class="card">
+        <div class="scene-head">
+          <div class="big">${esc(sc.icon)}</div>
+          <div><h1>${esc(sc.title)}</h1><div class="en">${esc(sc.en)} · 第 ${sc.sentences.length} 组场景句子</div><p>${esc(sc.desc)}</p></div>
+        </div>
+        <div class="toolbar">
+          <button id="tCn" class="${state.hideCn?"":"on"}">${state.hideCn?"显示中文":"遮住中文"}</button>
+          <button id="tSpeak">${speaking?"■ 停止朗读":"▶ 朗读全文"}</button>
+          <button id="tSmall" title="缩小字号">A−</button>
+          <button id="tBig" title="放大字号">A+</button>
+          <span class="hint">点击黄色高亮词查释义 · 本章 ${ws.length} 个目标词 · 原书无整句译文，可用「遮住中文」自测</span>
+        </div>
+        <div style="margin-top:16px">
+          ${sc.sentences.map(s=>`<div class="sent" id="s-${sc.id}-${s.n}" data-n="${s.n}">
+            <div class="num">${s.n}</div>
+            <div class="en">${renderSentenceText(s.text)}</div>
+          </div>`).join("")}
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="sec">本章目标词 <small>按字母排序 · 点击查词，绿色为已掌握</small></h2>
+        <div style="margin-top:10px"><button id="btnAllMaster" class="primary">✓ 将本章 ${ws.filter(w=>m.has(w)).length}/${ws.length} 词标为已掌握</button></div>
+        ${wordChips(ws)}
+      </div>`;
+    document.getElementById("tCn").onclick = ()=>{ state.hideCn = !state.hideCn; saveState(); applyPrefs(); renderScene(); };
+    document.getElementById("tSpeak").onclick = ()=>toggleSpeak(sc);
+    document.getElementById("tSmall").onclick = ()=>{ state.fs = Math.max(14, state.fs-2); saveState(); applyPrefs(); };
+    document.getElementById("tBig").onclick = ()=>{ state.fs = Math.min(26, state.fs+2); saveState(); applyPrefs(); };
+    document.getElementById("btnAllMaster").onclick = ()=>{
+      const s = mastery(); ws.forEach(w=>s.add(w)); state.mastered = [...s]; saveState(); renderNav(); renderScene();
+    };
+  }
+
+  function renderVocab(){
+    const groups = {};
+    WORDS.forEach(w=>{
+      const s = (w.s && w.s[0]) || "其他";
+      (groups[s] = groups[s] || []).push(w.w.toLowerCase());
+    });
+    const cats = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
+    const m = mastery();
+    document.getElementById("main").innerHTML = `
+      <div class="card">
+        <h2 class="sec">初中场景目标词总览 <small>共 ${WORDS.length} 词 · 按首次出现的场景归类 · 点击任意词查看释义</small></h2>
+        <div style="margin:10px 0 18px;font-size:13px;color:var(--muted)">来自 50 类场景 500 句的逐词括注，共 ${WORDS.reduce((a,w)=>a+w.n,0)} 次标注。</div>
+        ${cats.map(c=>`<div class="cat-block"><div class="cat-title">${esc(c)} (${groups[c].length})</div>
+          <div class="vgrid">${groups[c].map(w=>`<div class="vcell${m.has(w)?" mastered":""}" data-w="${esc(w)}"><b>${esc(WM[w].w)}</b><span>${esc(WM[w].m)}</span></div>`).join("")}</div>
+        </div>`).join("")}
+      </div>`;
+  }
+
+  function renderStar(){
+    const list = state.starred.filter(w=>WM[w]);
+    document.getElementById("main").innerHTML = `
+      <div class="card">
+        <h2 class="sec">⭐ 生词本 <small>共 ${list.length} 词 · 在词条弹窗中可加入或移除</small></h2>
+        ${list.length ? wordChips(list) : '<div class="empty">生词本还是空的，点击短文中的高亮词，在弹窗里加入生词本。</div>'}
+      </div>`;
+  }
+
+  function render(){
+    applyPrefs(); renderNav();
+    if(view.type==="vocab") renderVocab();
+    else if(view.type==="star") renderStar();
+    else renderScene();
+  }
+
+  function openModal(w, cn){
+    const o = WM[w]; if(!o) return;
+    const key = w.toLowerCase(), m = mastery(), st = stars();
+    document.getElementById("modalBox").innerHTML = `
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="m-w">${esc(o.w)} ${cn?`<span style="font-size:16px;color:var(--muted);font-weight:400">${esc(cn)}</span>`:""}</div>
+      <div class="m-ph">${esc(o.ph || "")}</div>
+      <div class="m-mean">${esc(o.m)}</div>
+      <div class="m-meta"><span>句中出现 ${o.n} 次</span><span>场景：${esc((o.s||[]).slice(0,6).join("、"))}${(o.s||[]).length>6?" 等":""}</span></div>
+      <div class="m-acts">
+        <button id="mMaster" class="${m.has(key)?"on":"primary"}">${m.has(key)?"✓ 已掌握":"标记已掌握"}</button>
+        <button id="mStar" class="${st.has(key)?"on":""}">${st.has(key)?"★ 已在生词本":"☆ 加入生词本"}</button>
+        <button id="mSpeak" title="朗读该词">🔊 发音</button>
+      </div>`;
+    document.getElementById("modal").classList.add("show");
+    document.getElementById("mMaster").onclick = ()=>{
+      const s = mastery(); s.has(key)?s.delete(key):s.add(key); state.mastered=[...s]; saveState(); closeModal(); render();
+    };
+    document.getElementById("mStar").onclick = ()=>{
+      const s = stars(); s.has(key)?s.delete(key):s.add(key); state.starred=[...s]; saveState(); closeModal(); render();
+    };
+    document.getElementById("mSpeak").onclick = ()=>speakText(o.w);
+  }
+  window.closeModal = function(){ document.getElementById("modal").classList.remove("show"); };
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") window.closeModal(); });
+
+  function speakText(t){
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "en-GB"; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  }
+  function stopSpeak(){
+    speaking = false; speakIdx = -1;
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    document.querySelectorAll(".sent.speaking").forEach(x=>x.classList.remove("speaking"));
+    const b = document.getElementById("tSpeak"); if(b) b.textContent = "▶ 朗读全文";
+  }
+  function toggleSpeak(sc){
+    if(speaking){ stopSpeak(); return; }
+    if(!("speechSynthesis" in window)) return;
+    speaking = true; speakIdx = 0;
+    document.getElementById("tSpeak").textContent = "■ 停止朗读";
+    function next(){
+      if(!speaking || speakIdx >= sc.sentences.length){ if(speaking) stopSpeak(); return; }
+      document.querySelectorAll(".sent.speaking").forEach(x=>x.classList.remove("speaking"));
+      const s = sc.sentences[speakIdx];
+      const el = document.getElementById(`s-${sc.id}-${s.n}`);
+      if(el){ el.classList.add("speaking"); el.scrollIntoView({block:"center",behavior:"smooth"}); }
+      const u = new SpeechSynthesisUtterance(plainText(s.text));
+      u.lang = "en-GB"; u.rate = 0.92;
+      u.onend = ()=>{ speakIdx++; next(); };
+      u.onerror = ()=>stopSpeak();
+      speechSynthesis.speak(u);
+    }
+    next();
+  }
+
+  const search = document.getElementById("search"), sr = document.getElementById("searchResults");
+  search.addEventListener("input", ()=>{
+    const q = search.value.trim().toLowerCase();
+    if(!q){ sr.style.display="none"; return; }
+    const hits = WORDS.filter(w=>w.w.toLowerCase().includes(q) || w.m.toLowerCase().includes(q)).slice(0,30);
+    sr.innerHTML = hits.length
+      ? hits.map(w=>`<div class="sr-item" data-w="${esc(w.w.toLowerCase())}"><b>${esc(w.w)}</b><span>${esc(w.m)}</span><span class="sr-tag">${esc((w.s||[]).slice(0,2).join("、"))}</span></div>`).join("")
+      : '<div class="sr-item" style="color:var(--muted)">没有匹配的初中词</div>';
+    sr.style.display = "block";
+  });
+  sr.addEventListener("click", e=>{
+    const it = e.target.closest(".sr-item"); if(!it || !it.dataset.w) return;
+    sr.style.display="none"; search.value=""; openModal(it.dataset.w);
+  });
+  document.addEventListener("click", e=>{ if(!e.target.closest(".search-wrap")) sr.style.display="none"; });
+
+  document.getElementById("main").addEventListener("click", e=>{
+    const tw = e.target.closest(".tw");
+    if(tw){ openModal(tw.dataset.w, tw.dataset.cn); return; }
+    const chip = e.target.closest(".wchip, .vcell");
+    if(chip){ openModal(chip.dataset.w); return; }
+  });
+  document.getElementById("navScenes").addEventListener("click", e=>{
+    const b = e.target.closest("[data-nav]"); if(!b) return;
+    stopSpeak(); view = {type:"scene", id:b.dataset.nav}; render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  document.getElementById("navVocab").onclick = ()=>{ stopSpeak(); view={type:"vocab"}; render(); window.scrollTo({top:0}); };
+  document.getElementById("navStar").onclick = ()=>{ stopSpeak(); view={type:"star"}; render(); window.scrollTo({top:0}); };
+  document.getElementById("btnTheme").onclick = ()=>{ state.theme = state.theme==="dark"?"light":"dark"; saveState(); applyPrefs(); };
+
+  render();
+})();
+</script>
+</body>
+</html>

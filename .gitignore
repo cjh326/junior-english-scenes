@@ -1,0 +1,19 @@
+# 本地工作记录与工具目录
+.workbuddy/
+.workbuddy
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 本地临时文件
+*.tmp
+*.log
